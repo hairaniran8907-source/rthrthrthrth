@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      BASE_URL: https://${DOMAIN:?กรุณาตั้ง DOMAIN ใน .env}
+      TRUST_PROXY: "1"
+      CLAMD_HOST: clamav
+      DATA_DIR: /app/data
+      BACKUP_DIR: /backups
+    volumes:
+      - data:/app/data
+      - ${BACKUP_PATH:-backups}:/backups
+    depends_on: [clamav]
+  clamav:
+    image: clamav/clamav-debian:stable  # มีทั้ง amd64 และ arm64
+    restart: unless-stopped
+    volumes:
+      - clamdb:/var/lib/clamav
+      - ./deploy/clamd.conf:/etc/clamav/clamd.conf:ro
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN:?}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+volumes:
+  data:
+  backups:
+  clamdb:
+  caddy_data:
+  caddy_config:

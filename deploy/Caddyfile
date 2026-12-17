@@ -1,0 +1,7 @@
+{$DOMAIN} {
+	encode {
+		gzip
+		match header Content-Type text/*
+	}
+	reverse_proxy app:3000
+}

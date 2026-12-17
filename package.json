@@ -1,0 +1,22 @@
+{
+  "name": "media-vault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Media Vault - อัปโหลด จัดเก็บ และรับชมวิดีโอ/เสียง",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning test/e2e.js",
+    "reset-admin": "node --disable-warning=ExperimentalWarning scripts/reset-admin.js",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.7",
+    "qrcode": "^1.5.4"
+  }
+}
